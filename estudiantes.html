@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaka | Zona de estudiantes</title>
+<meta name="description" content="Chaka Traducciones y Academia: traducción, interpretación y cursos de quechua, inglés y portugués. Prototipo de proyecto académico.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F2A5C}a:hover{color:#B04A22}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #E2A63B;outline-offset:2px}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #F7F3EC; color: #1A1C24; font-family: Inter, sans-serif; display: flex; flex-direction: column">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E3DED4">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" aria-label="Chaka, ir al inicio" style="display: flex; align-items: center; gap: 10px; text-decoration: none"><svg width="40" height="28" viewBox="0 0 120 84" aria-hidden="true"><line x1="6" y1="10" x2="114" y2="10" stroke="#C2552B" stroke-width="8" stroke-linecap="round"></line><polyline points="10,80 10,56 26,56 26,40 42,40 42,26 78,26 78,40 94,40 94,56 110,56 110,80" fill="none" stroke="#1F2A5C" stroke-width="10"></polyline><circle cx="60" cy="62" r="8" fill="#E2A63B"></circle></svg><span style="font-family: Outfit, sans-serif; font-size: 24px; font-weight: 700; color: #1F2A5C">chaka</span></a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px"><a href="servicios.html" style="text-decoration: none; padding: 6px 2px; font-size: 15px; color: #3A3D4A">Servicios</a><a href="estudiantes.html" style="text-decoration: none; padding: 6px 2px; font-size: 15px; color: #1F2A5C; font-weight: 600; border-bottom: 2px solid #C2552B">Zona de estudiantes</a><a href="planes.html" style="text-decoration: none; padding: 6px 2px; font-size: 15px; color: #3A3D4A">Planes</a><a href="contacto.html" style="text-decoration: none; padding: 6px 2px; font-size: 15px; color: #3A3D4A">Contacto</a>
+<a href="registro.html" style="text-decoration: none; padding: 10px 18px; border-radius: 999px; background: #1F2A5C; color: #FFFFFF; font-size: 15px; font-weight: 600">Ingresar</a></nav>
+</div>
+</header>
+<main style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 48px 24px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
+<section style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 8px"><h1 style="margin: 0; font-family: Outfit, sans-serif; font-size: 44px; font-weight: 700; color: #1F2A5C">Zona de estudiantes</h1><p style="margin: 0; font-size: 18px; color: #3A3D4A">Hola, estudiante. Estás en el <strong>plan gratuito</strong>.</p></div>
+<a href="planes.html" style="text-decoration: none; padding: 14px 24px; border-radius: 999px; font-size: 16px; font-weight: 600; display: inline-block; background: #E2A63B; color: #1A1C24">Pasar al plan de pago</a>
+</section>
+<section style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0; background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: Outfit, sans-serif; font-size: 24px; color: #1F2A5C">Glosario quechua–español</h2>
+<p style="margin: 0; font-size: 15px; color: #3A3D4A">Pulsa una palabra para ver su significado.</p>
+<div id="glosario" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px"></div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: Outfit, sans-serif; font-size: 24px; color: #1F2A5C">Ejercicio rápido</h2>
+<p style="margin: 0; font-size: 16px">¿Qué significa <strong>«yaku»</strong>?</p>
+<div id="opciones" style="display: flex; flex-direction: column; gap: 10px"></div>
+<p id="feedback" style="margin: 0; font-size: 15px; font-weight: 600; color: #3A3D4A" aria-live="polite">Elige una respuesta.</p>
+</div>
+</section>
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; color: #1F2A5C">GRATIS</p><h3 style="margin: 0; font-family: Outfit, sans-serif; font-size: 20px">Audios de pronunciación</h3><p style="margin: 0; font-size: 15px; color: #3A3D4A">Escucha cada palabra del glosario.</p></div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; color: #1F2A5C">GRATIS</p><h3 style="margin: 0; font-family: Outfit, sans-serif; font-size: 20px">Foro de consultas</h3><p style="margin: 0; font-size: 15px; color: #3A3D4A">Pregunta y ayuda a otros estudiantes.</p></div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px; border: 2px dashed #C2552B"><p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; color: #B04A22">PLAN DE PAGO</p><h3 style="margin: 0; font-family: Outfit, sans-serif; font-size: 20px">Curso completo y certificado</h3><p style="margin: 0; font-size: 15px; color: #3A3D4A">Módulos, corrección personalizada y sesiones en vivo.</p><a href="planes.html" style="font-weight: 600">Desbloquear</a></div>
+</section>
+</main>
+<footer style="background: #1F2A5C; color: #DCE0F0; margin-top: auto">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 14px">
+<div style="display: flex; align-items: center; gap: 10px"><svg width="36" height="25" viewBox="0 0 120 84" aria-hidden="true"><line x1="6" y1="10" x2="114" y2="10" stroke="#E2A63B" stroke-width="8" stroke-linecap="round"></line><polyline points="10,80 10,56 26,56 26,40 42,40 42,26 78,26 78,40 94,40 94,56 110,56 110,80" fill="none" stroke="#FFFFFF" stroke-width="10"></polyline><circle cx="60" cy="62" r="8" fill="#E2A63B"></circle></svg><span style="font-family: Outfit, sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF">chaka</span></div>
+<p style="margin: 0; line-height: 1.6">Traducción · Interpretación · Academia<br>Ate, Lima · [Teléfono] · [correo@dominio]</p>
+</div>
+</footer>
+</div>
+<script>
+const words = [['Allillanchu', '¿Cómo estás?'], ['Imataq sutiyki?', '¿Cómo te llamas?'], ['Tupananchikkama', 'Hasta pronto'], ['Wasi', 'Casa'], ['Yaku', 'Agua'], ['Inti', 'Sol']];
+const g = document.getElementById('glosario');
+words.forEach(([qu, es]) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.style.cssText = 'font-family: Inter, sans-serif; text-align: left; min-height: 72px; padding: 12px 14px; border-radius: 12px; border: 2px solid #E3DED4; background: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; gap: 4px';
+  b.setAttribute('aria-expanded', 'false');
+  b.innerHTML = '<span style="font-family: Outfit, sans-serif; font-size: 20px; font-weight: 700; color: #1F2A5C"></span><span style="font-size: 14px; color: #B04A22; font-weight: 600">Ver significado</span>';
+  b.children[0].textContent = qu;
+  b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    b.children[1].textContent = open ? es : 'Ver significado';
+    b.style.borderColor = open ? '#C2552B' : '#E3DED4';
+    b.style.background = open ? '#FBF1EC' : '#FFFFFF';
+  });
+  g.appendChild(b);
+});
+const o = document.getElementById('opciones'), fb = document.getElementById('feedback');
+[['Agua', true], ['Sol', false], ['Casa', false]].forEach(([label, ok]) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = label;
+  b.style.cssText = 'font-family: Inter, sans-serif; font-size: 16px; text-align: left; min-height: 48px; padding: 10px 16px; border-radius: 12px; border: 2px solid #E3DED4; background: #FFFFFF; cursor: pointer';
+  b.addEventListener('click', () => {
+    [...o.children].forEach(c => { c.style.borderColor = '#E3DED4'; c.style.background = '#FFFFFF'; });
+    b.style.borderColor = ok ? '#1F7A4D' : '#B03A2E'; b.style.background = ok ? '#EAF5EF' : '#FBECEA';
+    fb.textContent = ok ? '¡Correcto! Yaku significa agua.' : 'Casi. Vuelve a intentarlo.';
+    fb.style.color = ok ? '#1F7A4D' : '#B03A2E';
+  });
+  o.appendChild(b);
+});
+</script>
+</body>
+</html>
