@@ -25,7 +25,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </header>
 <main style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 48px 24px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
 <section style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
-<div style="display: flex; flex-direction: column; gap: 8px"><h1 style="margin: 0; font-family: Outfit, sans-serif; font-size: 44px; font-weight: 700; color: #1F2A5C">Zona de estudiantes</h1><p style="margin: 0; font-size: 18px; color: #3A3D4A">Hola, estudiante. Estás en el <strong>plan gratuito</strong>.</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h1 style="margin: 0; font-family: Outfit, sans-serif; font-size: 44px; font-weight: 700; color: #1F2A5C">Zona de estudiantes</h1><p id="saludo" style="margin: 0; font-size: 18px; color: #3A3D4A">Estás navegando como invitado. <a href="registro.html" style="font-weight: 600">Ingresa</a> para guardar tu avance.</p></div>
 <a href="planes.html" style="text-decoration: none; padding: 14px 24px; border-radius: 999px; font-size: 16px; font-weight: 600; display: inline-block; background: #E2A63B; color: #1A1C24">Pasar al plan de pago</a>
 </section>
 <section style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
@@ -99,6 +99,16 @@ Object.keys(V).forEach(k => {
   tabs.appendChild(t);
 });
 render('chanka');
+try {
+  const c = localStorage.getItem('chakaSesion'); const u = JSON.parse(localStorage.getItem('chakaUsuarios') || '{}')[c];
+  if (u) {
+    const p = document.getElementById('saludo'); p.textContent = '';
+    p.append('Hola, ' + u.nombre.split(' ')[0] + '. Estás en el ');
+    const b = document.createElement('strong'); b.textContent = u.plan === 'pago' ? 'plan de pago (pago aún no activo en el prototipo)' : 'plan gratuito'; p.append(b, '. ');
+    const out = document.createElement('a'); out.href = '#'; out.textContent = 'Cerrar sesión'; out.style.fontWeight = '600';
+    out.onclick = e => { e.preventDefault(); localStorage.removeItem('chakaSesion'); location.reload(); }; p.append(out);
+  }
+} catch (e) {}
 const o = document.getElementById('opciones'), fb = document.getElementById('feedback');
 [['Collao', true], ['Chanka', false], ['Central', false]].forEach(([label, ok]) => {
   const b = document.createElement('button');
