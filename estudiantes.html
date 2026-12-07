@@ -30,13 +30,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </section>
 <section style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
 <div style="flex: 999 1 520px; min-width: 0; background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-family: Outfit, sans-serif; font-size: 24px; color: #1F2A5C">Glosario quechua–español</h2>
-<p style="margin: 0; font-size: 15px; color: #3A3D4A">Pulsa una palabra para ver su significado.</p>
+<h2 style="margin: 0; font-family: Outfit, sans-serif; font-size: 24px; color: #1F2A5C">Glosario quechua–español por variedad</h2>
+<p style="margin: 0; font-size: 15px; color: #3A3D4A">El quechua no es uno solo. Elige la variedad que estudias y pulsa una palabra para ver su significado.</p>
+<div id="variedades" role="group" aria-label="Variedad de quechua" style="display: flex; flex-wrap: wrap; gap: 8px"></div>
+<div id="rasgo" style="background: #F7F3EC; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.5"></div>
 <div id="glosario" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px"></div>
 </div>
 <div style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-family: Outfit, sans-serif; font-size: 24px; color: #1F2A5C">Ejercicio rápido</h2>
-<p style="margin: 0; font-size: 16px">¿Qué significa <strong>«yaku»</strong>?</p>
+<p style="margin: 0; font-size: 16px">La palabra <strong>«t'anta»</strong> (pan), con consonante glotalizada, ¿a qué variedad pertenece?</p>
 <div id="opciones" style="display: flex; flex-direction: column; gap: 10px"></div>
 <p id="feedback" style="margin: 0; font-size: 15px; font-weight: 600; color: #3A3D4A" aria-live="polite">Elige una respuesta.</p>
 </div>
@@ -55,33 +57,57 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </footer>
 </div>
 <script>
-const words = [['Allillanchu', '¿Cómo estás?'], ['Imataq sutiyki?', '¿Cómo te llamas?'], ['Tupananchikkama', 'Hasta pronto'], ['Wasi', 'Casa'], ['Yaku', 'Agua'], ['Inti', 'Sol']];
-const g = document.getElementById('glosario');
-words.forEach(([qu, es]) => {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.style.cssText = 'font-family: Inter, sans-serif; text-align: left; min-height: 72px; padding: 12px 14px; border-radius: 12px; border: 2px solid #E3DED4; background: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; gap: 4px';
-  b.setAttribute('aria-expanded', 'false');
-  b.innerHTML = '<span style="font-family: Outfit, sans-serif; font-size: 20px; font-weight: 700; color: #1F2A5C"></span><span style="font-size: 14px; color: #B04A22; font-weight: 600">Ver significado</span>';
-  b.children[0].textContent = qu;
-  b.addEventListener('click', () => {
-    const open = b.getAttribute('aria-expanded') !== 'true';
-    b.setAttribute('aria-expanded', String(open));
-    b.children[1].textContent = open ? es : 'Ver significado';
-    b.style.borderColor = open ? '#C2552B' : '#E3DED4';
-    b.style.background = open ? '#FBF1EC' : '#FFFFFF';
+const V = {
+  chanka: { nombre: 'Chanka', zona: 'Ayacucho, Apurímac y Huancavelica',
+    rasgo: '<strong>Quechua sureño (Quechua II).</strong> No tiene consonantes aspiradas ni glotalizadas. Marca la acción en curso con <strong>-chka-</strong>: <em>kachkanki</em>, «estás».',
+    words: [['Imaynallam kachkanki?', '¿Cómo estás?'], ['Ñuqa', 'Yo'], ['Tanta', 'Pan'], ['Wasiy', 'Mi casa'], ['Yaku', 'Agua'], ['Inti', 'Sol']] },
+  collao: { nombre: 'Collao', zona: 'Cusco y Puno',
+    rasgo: `<strong>Quechua sureño (Quechua II).</strong> Tiene consonantes aspiradas (ph, th, kh, chh, qh) y glotalizadas (p', t', k', ch', q'), por el contacto con el aimara. La acción en curso va con <strong>-sha-</strong>: <em>kashanki</em>.`,
+    words: [['Imaynalla kashanki?', '¿Cómo estás?'], ['Ñuqa', 'Yo'], ["T'anta", 'Pan'], ['Wasiy', 'Mi casa'], ['Yaku', 'Agua'], ['Inti', 'Sol']] },
+  central: { nombre: 'Central', zona: 'Áncash, Huánuco, Pasco y Junín',
+    rasgo: '<strong>Quechua central (Quechua I).</strong> Usa vocales largas (aa, ii, uu): «mi casa» se dice alargando la vocal, <em>wasii</em>. La acción en curso va con <strong>-yka-</strong>: <em>kaykanki</em> (ejemplos del quechua de Áncash).',
+    words: [['Imanaw kaykanki?', '¿Cómo estás?'], ['Nuqa', 'Yo'], ['Tanta', 'Pan'], ['Wasii', 'Mi casa'], ['Yaku', 'Agua'], ['Inti', 'Sol']] }
+};
+const g = document.getElementById('glosario'), tabs = document.getElementById('variedades'), rasgo = document.getElementById('rasgo');
+function render(key) {
+  const v = V[key];
+  [...tabs.children].forEach(t => { const on = t.dataset.k === key; t.setAttribute('aria-pressed', String(on)); t.style.background = on ? '#1F2A5C' : '#FFFFFF'; t.style.color = on ? '#FFFFFF' : '#1F2A5C'; });
+  rasgo.innerHTML = '<span style="font-weight: 700; color: #B04A22">Quechua ' + v.nombre + ' · ' + v.zona + '</span><br>' + v.rasgo;
+  g.innerHTML = '';
+  v.words.forEach(([qu, es]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.style.cssText = 'font-family: Inter, sans-serif; text-align: left; min-height: 72px; padding: 12px 14px; border-radius: 12px; border: 2px solid #E3DED4; background: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; gap: 4px';
+    b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = '<span style="font-family: Outfit, sans-serif; font-size: 19px; font-weight: 700; color: #1F2A5C"></span><span style="font-size: 14px; color: #B04A22; font-weight: 600">Ver significado</span>';
+    b.children[0].textContent = qu;
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      b.children[1].textContent = open ? es : 'Ver significado';
+      b.style.borderColor = open ? '#C2552B' : '#E3DED4';
+      b.style.background = open ? '#FBF1EC' : '#FFFFFF';
+    });
+    g.appendChild(b);
   });
-  g.appendChild(b);
+}
+Object.keys(V).forEach(k => {
+  const t = document.createElement('button');
+  t.type = 'button'; t.dataset.k = k; t.textContent = 'Quechua ' + V[k].nombre;
+  t.style.cssText = 'font-family: Inter, sans-serif; font-size: 15px; font-weight: 600; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 2px solid #1F2A5C; cursor: pointer';
+  t.addEventListener('click', () => render(k));
+  tabs.appendChild(t);
 });
+render('chanka');
 const o = document.getElementById('opciones'), fb = document.getElementById('feedback');
-[['Agua', true], ['Sol', false], ['Casa', false]].forEach(([label, ok]) => {
+[['Collao', true], ['Chanka', false], ['Central', false]].forEach(([label, ok]) => {
   const b = document.createElement('button');
   b.type = 'button'; b.textContent = label;
   b.style.cssText = 'font-family: Inter, sans-serif; font-size: 16px; text-align: left; min-height: 48px; padding: 10px 16px; border-radius: 12px; border: 2px solid #E3DED4; background: #FFFFFF; cursor: pointer';
   b.addEventListener('click', () => {
     [...o.children].forEach(c => { c.style.borderColor = '#E3DED4'; c.style.background = '#FFFFFF'; });
     b.style.borderColor = ok ? '#1F7A4D' : '#B03A2E'; b.style.background = ok ? '#EAF5EF' : '#FBECEA';
-    fb.textContent = ok ? '¡Correcto! Yaku significa agua.' : 'Casi. Vuelve a intentarlo.';
+    fb.textContent = ok ? `¡Correcto! Las glotalizadas (t', k', p'...) son propias del quechua collao. En chanka y en central se dice «tanta».` : 'Casi. Vuelve a intentarlo.';
     fb.style.color = ok ? '#1F7A4D' : '#B03A2E';
   });
   o.appendChild(b);
