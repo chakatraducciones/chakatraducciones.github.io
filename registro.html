@@ -20,7 +20,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="index.html" aria-label="Chaka, ir al inicio" style="display: flex; align-items: center; gap: 10px; text-decoration: none"><svg width="40" height="28" viewBox="0 0 120 84" aria-hidden="true"><line x1="6" y1="10" x2="114" y2="10" stroke="#C2552B" stroke-width="8" stroke-linecap="round"></line><polyline points="10,80 10,56 26,56 26,40 42,40 42,26 78,26 78,40 94,40 94,56 110,56 110,80" fill="none" stroke="#1F2A5C" stroke-width="10"></polyline><circle cx="60" cy="62" r="8" fill="#E2A63B"></circle></svg><span style="font-family: Outfit, sans-serif; font-size: 24px; font-weight: 700; color: #1F2A5C">chaka</span></a>
 <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px"><a href="servicios.html" style="text-decoration: none; padding: 6px 2px; font-size: 15px; color: #3A3D4A">Servicios</a><a href="estudiantes.html" style="text-decoration: none; padding: 6px 2px; font-size: 15px; color: #3A3D4A">Zona de estudiantes</a><a href="planes.html" style="text-decoration: none; padding: 6px 2px; font-size: 15px; color: #3A3D4A">Planes</a><a href="contacto.html" style="text-decoration: none; padding: 6px 2px; font-size: 15px; color: #3A3D4A">Contacto</a>
-<a href="registro.html" style="text-decoration: none; padding: 10px 18px; border-radius: 999px; background: #1F2A5C; color: #FFFFFF; font-size: 15px; font-weight: 600">Ingresar</a></nav>
+<a id="navAuth" href="registro.html" style="text-decoration: none; padding: 10px 18px; border-radius: 999px; background: #1F2A5C; color: #FFFFFF; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px">Ingresar</a></nav>
 </div>
 </header>
 <main style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 48px 24px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
@@ -50,6 +50,39 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </div>
 </footer>
 </div>
+<script>
+(function () {
+  try {
+    var c = localStorage.getItem('chakaSesion');
+    var u = JSON.parse(localStorage.getItem('chakaUsuarios') || '{}')[c];
+    if (!u) return;
+    var a = document.getElementById('navAuth');
+    var ini = u.nombre.trim().charAt(0).toUpperCase();
+    a.textContent = '';
+    var av = document.createElement('span');
+    av.textContent = ini;
+    av.style.cssText = 'width: 26px; height: 26px; border-radius: 50%; background: #E2A63B; color: #1A1C24; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px';
+    av.setAttribute('aria-hidden', 'true');
+    a.append(av, u.nombre.split(' ')[0]);
+    a.href = 'estudiantes.html';
+    a.setAttribute('aria-label', 'Mi cuenta: ' + u.nombre);
+    var out = document.createElement('a');
+    out.href = '#'; out.textContent = 'Salir';
+    out.style.cssText = 'font-size: 15px; color: #3A3D4A';
+    out.addEventListener('click', function (e) { e.preventDefault(); localStorage.removeItem('chakaSesion'); location.href = 'index.html'; });
+    a.parentNode.appendChild(out);
+    var f = document.getElementById('authForm');
+    if (f) {
+      var box = document.createElement('div');
+      box.style.cssText = 'background: #EAF5EF; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.5';
+      box.textContent = 'Ya ingresaste como ' + u.nombre + '. ';
+      var go = document.createElement('a'); go.href = 'estudiantes.html'; go.textContent = 'Ir a la zona de estudiantes'; go.style.fontWeight = '600';
+      box.appendChild(go);
+      f.insertBefore(box, f.firstChild);
+    }
+  } catch (e) {}
+})();
+</script>
 <script>
 const $ = id => document.getElementById(id);
 let mode = new URLSearchParams(location.search).get('modo') === 'crear' ? 'signup' : 'login';
